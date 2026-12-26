@@ -13,25 +13,32 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that lets AI 
 
 Every tool takes a query (`q`), a two-letter language code (`hl`, default `en`) and a two-letter country code (`gl`, default `us`). All tools are read-only.
 
-## Getting an API key
+## Account and credits
 
-1. Create an account at [keywordspeopleuse.com](https://keywordspeopleuse.com). No card is needed: every new account includes **15 free search credits** that work through the MCP server.
-2. Go to [Settings](https://keywordspeopleuse.com/settings), find **API access** and click **Show key**.
-
-Each search uses one credit. Paid plans include a monthly allowance; see [pricing](https://keywordspeopleuse.com/pricing).
+Create an account at [keywordspeopleuse.com](https://keywordspeopleuse.com). No card is needed: every new account includes **15 free search credits** that work through the MCP server. Each search uses one credit. Paid plans include a monthly allowance; see [pricing](https://keywordspeopleuse.com/pricing).
 
 ## Remote server (recommended)
 
 There is nothing to install. The hosted server is at:
 
-- Streamable HTTP: `https://mcp-keywordspeopleuse.com/mcp`
-- SSE: `https://mcp-keywordspeopleuse.com/sse`
+```
+https://mcp.keywordspeopleuse.com/mcp
+```
 
-Send your API key in the `Authorization` header.
+It supports two ways to authenticate.
 
-### Claude Desktop
+### Sign in with OAuth
 
-Open Settings > Developer > Edit Config and add the following, replacing `YOUR_API_KEY` with your key. This uses the [mcp-remote](https://www.npmjs.com/package/mcp-remote) proxy, so you need [Node.js](https://nodejs.org/) installed.
+Add the address above as a remote MCP server (in Claude: Settings > Connectors > Add custom connector). A KeywordsPeopleUse page opens; log in or create a free account and click **Connect**. The server supports OAuth 2.1 with PKCE, dynamic client registration and client ID metadata documents.
+
+### API key
+
+For clients configured with a file. Get your key from [Settings](https://keywordspeopleuse.com/settings) under **API access** > **Show key**, and send it in the `Authorization` header to either endpoint:
+
+- Streamable HTTP: `https://mcp.keywordspeopleuse.com/mcp`
+- SSE: `https://mcp.keywordspeopleuse.com/sse`
+
+Claude Desktop config file (Settings > Developer > Edit Config). This uses the [mcp-remote](https://www.npmjs.com/package/mcp-remote) proxy, so you need [Node.js](https://nodejs.org/) installed:
 
 ```json
 {
@@ -40,7 +47,7 @@ Open Settings > Developer > Edit Config and add the following, replacing `YOUR_A
       "command": "npx",
       "args": [
         "mcp-remote",
-        "https://mcp-keywordspeopleuse.com/sse",
+        "https://mcp.keywordspeopleuse.com/sse",
         "--header",
         "Authorization:YOUR_API_KEY"
       ]
@@ -49,15 +56,13 @@ Open Settings > Developer > Edit Config and add the following, replacing `YOUR_A
 }
 ```
 
-Restart Claude Desktop and the tools appear in the tools menu.
-
-### Cursor and other clients that support remote servers
+Cursor and other clients that support remote servers with headers:
 
 ```json
 {
   "mcpServers": {
     "keywordspeopleuse": {
-      "url": "https://mcp-keywordspeopleuse.com/mcp",
+      "url": "https://mcp.keywordspeopleuse.com/mcp",
       "headers": {
         "Authorization": "YOUR_API_KEY"
       }
@@ -65,6 +70,8 @@ Restart Claude Desktop and the tools appear in the tools menu.
   }
 }
 ```
+
+The earlier address, `mcp-keywordspeopleuse.com`, keeps working for API-key connections.
 
 ## Running locally (stdio)
 

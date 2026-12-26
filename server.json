@@ -8,23 +8,23 @@
     "source": "github"
   },
   "websiteUrl": "https://keywordspeopleuse.com/mcp-server",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp-keywordspeopleuse.com/mcp",
+      "url": "https://mcp.keywordspeopleuse.com/mcp",
       "headers": [
         {
           "name": "Authorization",
-          "description": "Your KeywordsPeopleUse API key, from Settings > API access at keywordspeopleuse.com/settings",
-          "isRequired": true,
+          "description": "Optional. Leave empty to sign in with OAuth, or send your KeywordsPeopleUse API key, from Settings > API access at keywordspeopleuse.com/settings",
+          "isRequired": false,
           "isSecret": true
         }
       ]
     },
     {
       "type": "sse",
-      "url": "https://mcp-keywordspeopleuse.com/sse",
+      "url": "https://mcp.keywordspeopleuse.com/sse",
       "headers": [
         {
           "name": "Authorization",
