@@ -1,18 +1,29 @@
 {
   "name": "kpu-mcp",
   "version": "0.1.0",
-  "description": "KeywordsPeopleUse MCP Server",
-  "main": "src/index.js",
+  "description": "MCP server for KeywordsPeopleUse keyword research: People Also Ask, Google Autocomplete, Reddit and Quora questions, semantic keywords",
+  "main": "index.js",
   "type": "module",
   "scripts": {
-    "start": "node src/index.js"
+    "start": "node index.js"
   },
-  "keywords": [],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "seo",
+    "keyword-research",
+    "people-also-ask"
+  ],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.11.1",
     "dotenv": "^16.5.0",
     "zod": "^3.24.4"
+  },
+  "homepage": "https://keywordspeopleuse.com/mcp-server",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/data-skunks/kpu-mcp.git"
   }
 }

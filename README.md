@@ -1,31 +1,37 @@
 # KeywordsPeopleUse MCP Server
 
-A Model Context Protocol (MCP) server implementation that integrates with [KeywordsPeopleUse](https://keywordspeopleuse.com) for keyword research features.
+A [Model Context Protocol](https://modelcontextprotocol.io) server that lets AI assistants such as Claude, Cursor and ChatGPT run live keyword research with [KeywordsPeopleUse](https://keywordspeopleuse.com). Ask your assistant "what questions do people ask about cold brew coffee?" and it fetches the real data.
 
-## Features
+## Tools
 
-- Get People Also Ask questions
-- Get Google Autocomplete suggestions
-- Get Reddit and Quora questions
-- Get Semantic Keywords
+| Tool | What it returns |
+|---|---|
+| `people-also-ask` | Questions from Google's "People also ask" boxes for a query |
+| `google-autocomplete` | Google Autocomplete suggestions for a query |
+| `forums` | Questions people post about a topic on Reddit and Quora |
+| `semantic-keywords` | Semantically related keywords for a query |
 
-## Remote connection
+Every tool takes a query (`q`), a two-letter language code (`hl`, default `en`) and a two-letter country code (`gl`, default `us`). All tools are read-only.
 
-Make sure you have Node.js and npm installed on your computer.
+## Getting an API key
 
-`node --version`
+1. Create an account at [keywordspeopleuse.com](https://keywordspeopleuse.com). No card is needed: every new account includes **15 free search credits** that work through the MCP server.
+2. Go to [Settings](https://keywordspeopleuse.com/settings), find **API access** and click **Show key**.
 
-`npm --version`
+Each search uses one credit. Paid plans include a monthly allowance; see [pricing](https://keywordspeopleuse.com/pricing).
 
-If not, go to [Node.js official website](https://nodejs.org/) to download and install it.
+## Remote server (recommended)
 
-### Connect Claude Desktop to your MCP server
+There is nothing to install. The hosted server is at:
 
-You can connect to your remote MCP server from local MCP clients, by using the [mcp-remote proxy](https://www.npmjs.com/package/mcp-remote).
+- Streamable HTTP: `https://mcp-keywordspeopleuse.com/mcp`
+- SSE: `https://mcp-keywordspeopleuse.com/sse`
 
-To connect to your MCP server from Claude Desktop, follow [Anthropic's Quickstart](https://modelcontextprotocol.io/quickstart/user) and within Claude Desktop go to Settings > Developer > Edit Config.
+Send your API key in the `Authorization` header.
 
-Update with this configuration (replace YOUR_API_KEY with your API key):
+### Claude Desktop
+
+Open Settings > Developer > Edit Config and add the following, replacing `YOUR_API_KEY` with your key. This uses the [mcp-remote](https://www.npmjs.com/package/mcp-remote) proxy, so you need [Node.js](https://nodejs.org/) installed.
 
 ```json
 {
@@ -43,99 +49,67 @@ Update with this configuration (replace YOUR_API_KEY with your API key):
 }
 ```
 
-Restart Claude and you should see the tools become available.
+Restart Claude Desktop and the tools appear in the tools menu.
 
-## Local Installation
+### Cursor and other clients that support remote servers
 
-### Clone from Github
+```json
+{
+  "mcpServers": {
+    "keywordspeopleuse": {
+      "url": "https://mcp-keywordspeopleuse.com/mcp",
+      "headers": {
+        "Authorization": "YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+## Running locally (stdio)
 
 ```bash
 git clone https://github.com/data-skunks/kpu-mcp.git
-```
-
-### Get the API Key
-
-MCP Server integration is available on KeywordsPeopleUse Standard plan and above. Go to [KeywordsPeopleUse Settings](https://keywordspeopleuse.com/settings) to get the API key. Press `Show key`, copy the key, and paste it inside the `.env` file, so the file looks like this:
-
-`KPU_API_KEY=sk_01234567890123456789012345678901`
-
-### Install dependencies
-
-```bash
+cd kpu-mcp
 npm install
 ```
 
-### Running on Cursor
+Create a `.env` file in the project folder containing your key:
 
-To configure Firecrawl MCP in Cursor **v0.45.6**
+```
+KPU_API_KEY=sk_01234567890123456789012345678901
+```
 
-1. Open Cursor Settings
-2. Go to Features > MCP Servers
-3. Click "+ Add New MCP Server"
-4. Enter the following:
-   - Name: "keywordspeopleuse" (or your preferred name)
-   - Type: "command"
-   - Command: `node /ABSOLUTE/PATH/TO/PARENT/FOLDER/kpu-mcp/index.js`
-
-To configure Firecrawl MCP in Cursor **v0.48.6**
-
-1. Open Cursor Settings
-2. Go to Features > MCP Servers
-3. Click "+ Add new global MCP server"
-4. Enter the following code:
-
-On MacOS/Linux
+Then point your client at `index.js`:
 
 ```json
 {
   "mcpServers": {
     "keywordspeopleuse": {
       "command": "node",
-      "args": ["/ABSOLUTE/PATH/TO/PARENT/FOLDER/kpu-mcp/index.js"]
+      "args": ["/ABSOLUTE/PATH/TO/kpu-mcp/index.js"]
     }
   }
 }
 ```
 
-On Windows
+On Windows use a path such as `C:/PATH/TO/kpu-mcp/index.js`.
 
-```json
-{
-  "mcpServers": {
-    "keywordspeopleuse": {
-      "command": "node",
-      "args": ["C:/PATH/TO/PARENT/FOLDER/kpu-mcp/index.js"]
-    }
-  }
-}
-```
+## Limits
 
-### Usage with Claude Desktop
+- 5 requests a minute and 1,000 a day per account.
+- Searches run through the MCP server appear in your KeywordsPeopleUse search history.
 
-Add this to your `claude_desktop_config.json`:
+## Help
 
-#### On MacOS/Linux
+- [MCP server guide](https://help.keywordspeopleuse.com/features/mcp-server/)
+- [API guide](https://help.keywordspeopleuse.com/knowledge-base/api/)
+- Email [team@keywordspeopleuse.com](mailto:team@keywordspeopleuse.com)
 
-```json
-{
-  "mcpServers": {
-    "keywordspeopleuse": {
-      "command": "node",
-      "args": ["/ABSOLUTE/PATH/TO/PARENT/FOLDER/kpu-mcp/index.js"]
-    }
-  }
-}
-```
+## Privacy
 
-#### On Windows
+The server forwards your query, language and country to the KeywordsPeopleUse API along with your API key, and returns the results. It does not read or store anything else from your conversation. See the [privacy policy](https://keywordspeopleuse.com/privacy).
 
-```json
-{
-  "mcpServers": {
-    "keywordspeopleuse": {
-      "command": "node",
-      "args": ["C:/PATH/TO/PARENT/FOLDER/kpu-mcp/index.js"]
-    }
-  }
-}
-```
+## Licence
+
+[MIT](LICENSE)
