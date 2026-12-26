@@ -31,6 +31,52 @@ It supports two ways to authenticate.
 
 Add the address above as a remote MCP server (in Claude: Settings > Connectors > Add custom connector). A KeywordsPeopleUse page opens; log in or create a free account and click **Connect**. The server supports OAuth 2.1 with PKCE, dynamic client registration and client ID metadata documents.
 
+### Claude Code, Codex and other coding tools
+
+Coding assistants connect from the terminal. Each opens a browser window for the same KeywordsPeopleUse sign-in.
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http keywordspeopleuse https://mcp.keywordspeopleuse.com/mcp
+```
+
+Then start Claude Code, run `/mcp`, choose **keywordspeopleuse** and select **Authenticate**.
+
+**Codex**
+
+```bash
+codex mcp add keywordspeopleuse --url https://mcp.keywordspeopleuse.com/mcp
+codex mcp login keywordspeopleuse
+```
+
+**Cursor and other editors**
+
+Add the server to the editor's MCP settings file (for Cursor, `~/.cursor/mcp.json`), then sign in when prompted:
+
+```json
+{
+  "mcpServers": {
+    "keywordspeopleuse": {
+      "url": "https://mcp.keywordspeopleuse.com/mcp"
+    }
+  }
+}
+```
+
+To use an API key instead of signing in, for example on a machine with no browser, pass it as a header. In Claude Code:
+
+```bash
+claude mcp add --transport http keywordspeopleuse https://mcp.keywordspeopleuse.com/mcp --header "Authorization: YOUR_API_KEY"
+```
+
+In Codex, put the key in an environment variable and name it:
+
+```bash
+export KPU_API_KEY=YOUR_API_KEY
+codex mcp add keywordspeopleuse --url https://mcp.keywordspeopleuse.com/mcp --bearer-token-env-var KPU_API_KEY
+```
+
 ### API key
 
 For clients configured with a file. Get your key from [Settings](https://keywordspeopleuse.com/settings) under **API access** > **Show key**, and send it in the `Authorization` header to either endpoint:
