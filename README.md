@@ -10,8 +10,9 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that lets AI 
 | `google-autocomplete` | Google Autocomplete suggestions for a query |
 | `forums` | Questions people post about a topic on Reddit and Quora |
 | `semantic-keywords` | Semantically related keywords for a query |
+| `account-status` | Your plan, searches left this period, renewal date and extra credits. Uses no credit |
 
-Every tool takes a query (`q`), a two-letter language code (`hl`, default `en`) and a two-letter country code (`gl`, default `us`). All tools are read-only.
+Every search tool takes a query (`q`), a two-letter language code (`hl`, default `en`) and a two-letter country code (`gl`, default `us`). All tools are read-only.
 
 ## Account and credits
 
