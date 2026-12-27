@@ -16,7 +16,7 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that lets AI 
 
 Every search tool takes a query (`q`), a two-letter language code (`hl`, default `en`) and a two-letter country code (`gl`, default `us`). All tools are read-only.
 
-`people-also-ask` also takes an optional `city` name (for example `Manchester` with `gl` set to `gb`) for city-level results. Only some cities are available; asking for one that is not returns the cities available in that country and uses no credit.
+`people-also-ask` also takes an optional `city` name (for example `Manchester` with `gl` set to `gb`) for city-level results. About 60,000 cities are available. If a name is shared by several places (Portland, Springfield) the tool asks which one, and takes the region with the name, for example `Portland, Oregon`. A city that is not available returns the closest available names. Neither uses a credit.
 
 Search history covers searches run on the website, through the API and through this server, as far back as the account's plan keeps history.
 
