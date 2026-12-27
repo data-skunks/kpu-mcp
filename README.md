@@ -11,8 +11,12 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that lets AI 
 | `forums` | Questions people post about a topic on Reddit and Quora |
 | `semantic-keywords` | Semantically related keywords for a query |
 | `account-status` | Your plan, searches left this period, renewal date and extra credits. Uses no credit |
+| `search-history` | Your past searches, newest first, with the ID of each saved result. Filter by topic text or search type. Uses no credit |
+| `saved-search-results` | The saved results of one past search, by ID, as a list or as CSV with every stored column. Uses no credit |
 
 Every search tool takes a query (`q`), a two-letter language code (`hl`, default `en`) and a two-letter country code (`gl`, default `us`). All tools are read-only.
+
+Search history covers searches run on the website, through the API and through this server, as far back as the account's plan keeps history.
 
 ## Account and credits
 
