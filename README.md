@@ -166,6 +166,12 @@ On Windows use a path such as `C:/PATH/TO/kpu-mcp/index.js`.
 - [API guide](https://help.keywordspeopleuse.com/knowledge-base/api/)
 - Email [team@keywordspeopleuse.com](mailto:team@keywordspeopleuse.com)
 
+## Try it on Glama
+
+[![data-skunks/kpu-mcp MCP server](https://glama.ai/mcp/servers/data-skunks/kpu-mcp/badges/score.svg)](https://glama.ai/mcp/servers/data-skunks/kpu-mcp)
+
+The server is listed on [Glama](https://glama.ai/mcp/servers/data-skunks/kpu-mcp), where you can browse its tools, check its quality score and test it online with [MCP Inspector](https://glama.ai/mcp/inspector) before installing anything.
+
 ## Privacy
 
 The server forwards your query, language and country to the KeywordsPeopleUse API along with your API key, and returns the results. It does not read or store anything else from your conversation. See the [privacy policy](https://keywordspeopleuse.com/privacy).
