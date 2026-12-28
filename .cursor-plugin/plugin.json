@@ -1,0 +1,15 @@
+{
+  "name": "keywordspeopleuse",
+  "description": "Keyword research from real search data: Google People Also Ask, Google Autocomplete, Reddit and Quora questions, and semantic keywords. Remote MCP server with OAuth sign-in; free account included.",
+  "version": "1.0.0",
+  "author": {
+    "name": "KeywordsPeopleUse",
+    "url": "https://keywordspeopleuse.com"
+  },
+  "homepage": "https://keywordspeopleuse.com/mcp-server",
+  "repository": "https://github.com/data-skunks/kpu-mcp",
+  "license": "MIT",
+  "keywords": ["seo", "keyword-research", "people-also-ask", "autocomplete", "content"],
+  "logo": "assets/icon.svg",
+  "mcpServers": "mcp.json"
+}
